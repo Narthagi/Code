@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Computer Science Department</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f5fa;
+            text-align: center;
+            padding: 30px;
+        }
+        h1 {
+            color: #174a7e;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Computer Science Department</h1>
+    <h2>Welcome to our Learning Portal</h2>
+
+    <p>Access your learning resources below.</p>
+
+    <h3>Grade 11</h3>
+    <p>Python Programming</p>
+
+    <h3>Grade 12</h3>
+    <p>Computer Networks</p>
+
+</body>
+</html>
