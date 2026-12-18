@@ -1,0 +1,115 @@
+
+import streamlit as st
+import os
+import codecs
+from dotenv import load_dotenv
+from google import genai
+
+load_dotenv()
+
+API_KEY = os.getenv("GEMINI_API_KEY")
+
+st.set_page_config(
+    page_title="AI Treasure Hunt",
+    page_icon="🗺️",
+    layout="centered"
+)
+
+st.title("🗺️ AI Treasure Hunt Agent")
+st.write("Can you help the AI discover the hidden treasure?")
+
+if not API_KEY:
+    st.error("API key not configured.")
+    st.stop()
+
+client = genai.Client(api_key=API_KEY)
+
+
+# TOOL 1: Decode a secret message
+def decode_secret(message: str) -> str:
+    """Decode a secret message written using ROT13."""
+    return codecs.decode(message, "rot_13")
+
+
+# TOOL 2: Solve a math puzzle
+def solve_puzzle(expression: str) -> str:
+    """Solve the predefined math puzzle. Accept only the puzzle 6 * 7."""
+    if expression.strip() == "6 * 7":
+        return "42"
+    return "Try the puzzle 6 * 7. This tool only accepts that puzzle."
+
+
+# TOOL 3: Check treasure location
+def check_location(location: str) -> str:
+    """Check whether a location is the correct treasure location."""
+    if location.lower().strip() == "old tree":
+        return "Correct! The treasure is hidden under the old tree."
+    return "Not the correct location. Keep searching for clues!"
+
+
+SYSTEM_PROMPT = """
+You are a friendly Treasure Hunt AI Agent for school students.
+
+Your mission is to help students discover the treasure.
+
+You have three tools:
+1. decode_secret: Decode ROT13 clues.
+2. solve_puzzle: Solve the math puzzle.
+3. check_location: Check the treasure location.
+
+When a student gives a coded message, use decode_secret.
+When they ask the math puzzle, use solve_puzzle.
+When they suggest a location, use check_location.
+
+Use tools whenever appropriate.
+Explain what you discovered in a friendly way.
+Do not reveal the treasure location immediately.
+Guide the student step by step.
+"""
+
+
+st.info(
+    "Mission: Decode the message, solve the puzzle, "
+    "and discover the treasure!"
+)
+
+st.markdown("### 🧩 Your mission clues")
+
+st.write("**Clue 1:** Gur zberfher vf haqre gur gerr")
+st.write("**Clue 2:** What is 6 × 7?")
+st.write("**Clue 3:** Where might the treasure be hidden?")
+
+question = st.text_input(
+    "Ask your AI Agent",
+    placeholder="I found a secret message..."
+)
+
+if st.button("Ask Agent") and question:
+
+    with st.spinner("The AI Agent is thinking and using tools..."):
+
+        try:
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=question,
+                config={
+                    "system_instruction": SYSTEM_PROMPT,
+                    "tools": [
+                        decode_secret,
+                        solve_puzzle,
+                        check_location
+                    ]
+                }
+            )
+
+            st.markdown("### 🤖 Agent Response")
+            st.write(response.text)
+
+        except Exception as e:
+            st.error(f"Something went wrong: {e}")
+
+st.divider()
+
+st.caption(
+    "Powered by Python, Streamlit, Gemini and custom agent tools."
+)
