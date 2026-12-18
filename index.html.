@@ -1,115 +1,111 @@
 
-import streamlit as st
-import os
-import codecs
-from dotenv import load_dotenv
-from google import genai
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Science Learning Hub</title>
 
-load_dotenv()
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f1f5f9;
+            color: #243047;
+        }
 
-API_KEY = os.getenv("GEMINI_API_KEY")
+        header {
+            background-color: #173b70;
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
 
-st.set_page_config(
-    page_title="AI Treasure Hunt",
-    page_icon="🗺️",
-    layout="centered"
-)
+        header h1 {
+            margin-bottom: 10px;
+        }
 
-st.title("🗺️ AI Treasure Hunt Agent")
-st.write("Can you help the AI discover the hidden treasure?")
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
 
-if not API_KEY:
-    st.error("API key not configured.")
-    st.stop()
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px #00000015;
+        }
 
-client = genai.Client(api_key=API_KEY)
+        .section h2 {
+            color: #173b70;
+        }
 
+        a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            margin-top: 8px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
 
-# TOOL 1: Decode a secret message
-def decode_secret(message: str) -> str:
-    """Decode a secret message written using ROT13."""
-    return codecs.decode(message, "rot_13")
+        a:hover {
+            background: #173b70;
+        }
 
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #173b70;
+            color: white;
+        }
+    </style>
+</head>
 
-# TOOL 2: Solve a math puzzle
-def solve_puzzle(expression: str) -> str:
-    """Solve the predefined math puzzle. Accept only the puzzle 6 * 7."""
-    if expression.strip() == "6 * 7":
-        return "42"
-    return "Try the puzzle 6 * 7. This tool only accepts that puzzle."
+<body>
 
+<header>
+    <h1>Computer Science Learning Hub</h1>
+    <p>Learn | Explore | Create | Innovate</p>
+    <p>Welcome, Students!</p>
+</header>
 
-# TOOL 3: Check treasure location
-def check_location(location: str) -> str:
-    """Check whether a location is the correct treasure location."""
-    if location.lower().strip() == "old tree":
-        return "Correct! The treasure is hidden under the old tree."
-    return "Not the correct location. Keep searching for clues!"
+<div class="container">
 
+    <div class="section">
+        <h2>📚 Study Materials</h2>
+        <p>Access chapter notes and learning resources.</p>
+        <a href="notes.pdf" target="_blank">View Notes</a>
+    </div>
 
-SYSTEM_PROMPT = """
-You are a friendly Treasure Hunt AI Agent for school students.
+    <div class="section">
+        <h2>📝 Worksheets & Assignments</h2>
+        <p>Practise concepts using the worksheets provided.</p>
+        <a href="worksheet.pdf" target="_blank">View Worksheet</a>
+    </div>
 
-Your mission is to help students discover the treasure.
+    <div class="section">
+        <h2>💻 Coding Activities</h2>
+        <p>Explore programming activities and practical exercises.</p>
+        <a href="coding.pdf" target="_blank">View Coding Activities</a>
+    </div>
 
-You have three tools:
-1. decode_secret: Decode ROT13 clues.
-2. solve_puzzle: Solve the math puzzle.
-3. check_location: Check the treasure location.
+    <div class="section">
+        <h2>📊 Presentations</h2>
+        <p>Revise topics using classroom presentations.</p>
+        <a href="presentation.pdf" target="_blank">View Presentation</a>
+    </div>
 
-When a student gives a coded message, use decode_secret.
-When they ask the math puzzle, use solve_puzzle.
-When they suggest a location, use check_location.
+</div>
 
-Use tools whenever appropriate.
-Explain what you discovered in a friendly way.
-Do not reveal the treasure location immediately.
-Guide the student step by step.
-"""
+<footer>
+    <p>Computer Science Department</p>
+    <p>Happy Learning!</p>
+</footer>
 
-
-st.info(
-    "Mission: Decode the message, solve the puzzle, "
-    "and discover the treasure!"
-)
-
-st.markdown("### 🧩 Your mission clues")
-
-st.write("**Clue 1:** Gur zberfher vf haqre gur gerr")
-st.write("**Clue 2:** What is 6 × 7?")
-st.write("**Clue 3:** Where might the treasure be hidden?")
-
-question = st.text_input(
-    "Ask your AI Agent",
-    placeholder="I found a secret message..."
-)
-
-if st.button("Ask Agent") and question:
-
-    with st.spinner("The AI Agent is thinking and using tools..."):
-
-        try:
-            response = client.models.generate_content(
-                model="gemini-2.5-flash",
-                contents=question,
-                config={
-                    "system_instruction": SYSTEM_PROMPT,
-                    "tools": [
-                        decode_secret,
-                        solve_puzzle,
-                        check_location
-                    ]
-                }
-            )
-
-            st.markdown("### 🤖 Agent Response")
-            st.write(response.text)
-
-        except Exception as e:
-            st.error(f"Something went wrong: {e}")
-
-st.divider()
-
-st.caption(
-    "Powered by Python, Streamlit, Gemini and custom agent tools."
-)
+</body>
+</html>
